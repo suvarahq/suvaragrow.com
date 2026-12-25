@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  /><title>Today · suvaragrow</title
+  ><link rel="icon" href="assets/sunrise.svg?v=15cd16a9" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font: 15px/1.5 system-ui;
+      color: #143c3b;
+      background: #f5f7f6;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    nav {
+      background: white;
+      padding: 16px max(4%, (100% - 1150px)/2);
+      border-bottom: 1px solid #dce6e3;
+    }
+    nav {
+      justify-content: flex-start;
+      padding-block: 7px;
+      gap: 5px;
+    }
+    main,
+    footer {
+      max-width: 1190px;
+      margin: auto;
+      padding: 25px 20px;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #cad9d6;
+      border-radius: 9px;
+      padding: 9px 13px;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    nav .active {
+      background: #e6efec;
+    }
+    nav button,
+    .link {
+      border: none;
+      font-weight: 600;
+    }
+    .link,
+    a {
+      color: #214fc6;
+    }
+    .primary {
+      background: #214fc6;
+      color: white;
+      border-color: transparent;
+    }
+    .primary:hover {
+      background: #163eaa;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: 30px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 19px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    small,
+    footer,
+    .muted {
+      color: #516c6c;
+      font-size: 14px;
+    }
+    article,
+    .card {
+      background: white;
+      border: 1px solid #dce6e3;
+      border-radius: 16px;
+      padding: 21px;
+      min-width: 0;
+    }
+    .grid,
+    .stats {
+      display: grid;
+      grid-template-columns: 1.22fr 1fr;
+      gap: 17px;
+      margin-top: 20px;
+    }
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .card b {
+      display: block;
+      font-size: 30px;
+    }
+    .card:first-child {
+      background: #073f3c;
+      color: white;
+    }
+    .card:first-child small {
+      color: #f8d281;
+    }
+    .bubble,
+    summary,
+    .item {
+      overflow-wrap: anywhere;
+    }
+    .item {
+      padding: 16px 0;
+      border-top: 1px solid #e6ecea;
+    }
+    .item:last-child {
+      padding-bottom: 0;
+    }
+    .pill {
+      font-size: 13px;
+      background: #e3f5eb;
+      color: #126449;
+      padding: 4px 9px;
+      border-radius: 18px;
+    }
+    .warn {
+      background: #fff0cd;
+      color: #804910;
+    }
+    .bubble {
+      background: #f2f5f8;
+      padding: 12px;
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+    .mine {
+      margin-left: 10%;
+      background: #e8f5ef;
+    }
+    .selected {
+      border-left: 3px solid #214fc6;
+      padding-left: 12px;
+    }
+    label {
+      display: block;
+      margin: 15px 0;
+    }
+    input[type="checkbox"] {
+      accent-color: #087568;
+      width: 17px;
+      height: 17px;
+      vertical-align: middle;
+    }
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+    }
+    form article {
+      margin-bottom: 14px;
+    }
+    #notice {
+      color: #066144;
+      background: #e3f5eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 14px;
+    }
+    #notice:empty {
+      display: none;
+    }
+    progress {
+      accent-color: #087568;
+      width: 100%;
+    }
+    footer {
+      border-top: 1px solid #dce6e3;
+    }
+    time {
+      font-weight: 700;
+    }
+    section {
+      margin-top: 18px;
+    }
+    @media (max-width: 780px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .card,
+      article {
+        padding: 15px;
+      }
+      main {
+        padding: 18px 14px;
+      }
+      nav {
+        flex-wrap: wrap;
+      }
+      nav button {
+        white-space: nowrap;
+        padding: 9px 7px;
+        font-size: 14px;
+      }
+      header img {
+        width: 152px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      header select {
+        font-size: 14px;
+      }
+      .item button {
+        font-size: 14px;
+      }
+    }</style
+  ><link rel="stylesheet" href="workspace.css" />
+  <link rel="stylesheet" href="desktop.css" />
+  <link rel="stylesheet" href="pilot.css" />
+  <header>
+    <img src="assets/suvaragrow.svg?v=aaf2c6b0" width="192" alt="suvaragrow" />
+    <div class="row">
+      <div id="context" class="row"></div>
+      <select aria-label="Preview role" id="role">
+        <option>Owner</option>
+        <option value="Reception">Team · Anika</option>
+        <option value="Rohan">Team · Rohan</option>
+        <option value="Dia">Team · Dia</option>
+        <option value="Agency">Agency · Studio North</option>
+      </select>
+    </div>
+  </header>
+  <nav id="nav" aria-label="Workspace"></nav>
+  <nav id="dock" aria-label="Daily actions"></nav>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="row">
+      <h2 id="sheetTitle">More</h2>
+      <button onclick="$('sheet').close()">Close</button>
+    </div>
+    <input
+      id="findPage"
+      type="search"
+      placeholder="Find a screen"
+      aria-label="Find a screen"
+      oninput="filterPages()"
+    />
+    <p hidden id="noPages" role="status">No matching screens.</p>
+    <div id="destinations"></div>
+  </dialog>
+  <main>
+    <div id="deskTools" class="desk"></div>
+    <div class="row">
+      <h1 tabindex="-1" id="title"></h1>
+      <small>Wednesday, 16 December · 2:00 pm IST · Sample day</small>
+    </div>
+    <div role="status" id="notice"></div>
+    <div id="view"></div>
+  </main>
+  <footer class="row">
+    <span>Fictional records · Browser only · No live calls or messages</span
+    ><a href="demo.html">Enquiry to revenue · guided demo</a
+    ><button id="reset" onclick="resetSample()">Reset sample</button>
+  </footer>
+  <script>
+    const params=new URLSearchParams(location.search);
+    const pilot=params.has("orders"), frontDesk=!pilot&&!params.has("explore");
+    if(pilot||frontDesk) document.getElementById("role").querySelector("[value=Agency]").remove();
+    const $ = (id) => document.getElementById(id),
+      key = "grow-workspace-v1";
+    const seed = {
+      voice: true,
+      chat: true,
+      callback: true,
+      reminders: true,
+      lang: "Bengali",
+      cap: 500,
+      open: "09:00",
+      close: "19:00",
+      people: [
+        {
+          name: "Mira D.",
+          recoveryGrant:{channel:"chat",reason:"Stalled",source:"Sample form · WhatsApp reminder",elapsed:90},
+          source: "Meta Ads",
+          lang: "Bengali",
+          thread: [
+            "WhatsApp · Could I visit after work?",
+            "AI voice · Requested callback disconnected before booking.",
+          ],
+          task: "Call dropped · arrange a time in chat",
+          chat: true,
+        },
+        {
+          name: "Arun S.",
+          source: "Website",
+          lang: "Hindi",
+          thread: [
+            "Website · Is the 4 pm slot available?",
+            "AI · That slot is taken. Our team will check alternatives.",
+          ],
+          task: "Slot conflict · offer another time",
+          chat: true,
+        },
+        {
+          name: "Tara R.",
+          source: "Phone",
+          lang: "English",
+          thread: ["Inbound call · Please connect me to the team."],
+          task: "Personal reply requested",
+          chat: false,
+        },
+        {
+          name: "Ira B.",
+          source: "WhatsApp",
+          lang: "Bengali",
+          time: "10:00",
+          thread: ["WhatsApp · Morning confirmed."],
+        },
+        {
+          name: "Adi K.",
+          source: "Meta Ads",
+          lang: "Hindi",
+          time: "11:00",
+          result: "Attended",
+          thread: ["AI voice · Confirmed 11 am."],
+        },
+        {
+          name: "Riya G.",
+          chat: true,
+          permissions: ["Sample booking form · WhatsApp replies about this visit only"],
+          source: "Website",
+          lang: "English",
+          time: "16:00",
+          thread: ["WhatsApp · Confirmed 4 pm."],
+        },
+        {
+          name: "Dev N.",
+          recoveryGrant:{channel:"voice",reason:"Missed visit",source:"Sample booking · AI rebooking call",elapsed:120},
+          source: "Phone",
+          lang: "English",
+          time: "12:00",
+          result: "No-show",
+          thread: ["Inbound call · Confirmed noon."],
+        },
+      ],
+    };
+    let data = structuredClone(seed),
+      page = "Today",
+      current = 0;
+    try {
+      data = JSON.parse(localStorage.getItem(key)) || data;
+    } catch {}
+    const people = () => data.people,
+      owner = () => $("role").value === "Owner",
+      pending = (p) => !p.day && p.time && p.time < "14:00" && !p.result;
+    const escapeText = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    const tag = (s, w = false) =>
+      '<span class="pill ' + (w ? "warn" : "") + '">' + s + "</span>";
+    const button = (text, action, style = "") =>
+      '<button class="' +
+      style +
+      '" onclick="' +
+      action +
+      '">' +
+      text +
+      "</button>";
+    const card = (label, n) =>
+      '<button class="card" onclick="openMetric(this)"><small>' +
+      label +
+      "</small> <b>" +
+      n +
+      "</b></button>";
+    const wrap = (title, body) =>
+      "<article><h2>" + title + "</h2>" + body + "</article>";
+    const item = (left, right) =>
+      '<div class="item row"><div>' + left + "</div>" + right + "</div>";
+    function save(msg) {
+      applyContactStops();
+      if(frontDesk&&data.funnelDefs){initFunnels();closeResolvedReviews();}
+      const source = $("recordDialog")?.dataset.record;
+      const query = document.querySelector(".queryBar input")?.value;
+      editing = false;
+      if (!frontDesk && page === "Inbox") showingDetail = true;
+      try {
+        persistPortfolio();
+      } catch {
+        msg += " · Session only";
+      }
+      const drawer=document.querySelector(".directoryDrawer[open], .customer360");
+      if(drawer && (drawer.dataset.page===page||drawer.matches(".customer360")) && !people()[current].dnc){
+        directoryRefresh(drawer,people()[current],current,msg);
+        editing=drawer.hasDrafts();
+        return;
+      }
+      render(msg);
+      if (source && $("workList")) {
+        if (query) {
+          document.querySelector(".queryBar input").value = query;
+          searchRecords(query);
+        }
+        const next = $(source)?.closest(".record:not([hidden])")?.querySelector("button")
+          || document.querySelector(".record:not([hidden]) .recordMain, .workFilters [aria-pressed=true]");
+        next?.focus();
+      }
+    }
+    function resetSample() {
+      if (!confirm("Reset this location’s sample data, settings and drafts?"))
+        return;
+      calendarDay = profile = member = campaign = 0;
+      queueFilter = calendarFilter = "All";
+      searchTerm = "";
+      selectedRoute = 0;
+      selectedAgent = 0;
+      preview = null;
+      data = structuredClone(
+        branch().original ??
+          (data.fresh ? freshLocation(branch().name).record : seed),
+      );
+      delete branch().campaign;
+      page = "Today";
+      current = 0;
+      save("Sample restored");
+      window.scrollTo(0, 0);
+    }
+    function go(next, i) {
+      return openSection(next, i);
+    }
+    let priorRole = 0;
+    $("role").onchange = () => {
+      if (!go(agency() ? "Agency" : "Today"))
+        $("role").selectedIndex = priorRole;
+      else priorRole = $("role").selectedIndex;
+    };
+    function render(msg = "") {
+      initClinic();
+      initContacts();
+      applyContactStops();
+      initScheduling();
+      if(frontDesk)initFunnels();
+      syncContext();
+      if (agency()) page = "Agency";
+      const all = people(),
+        tasks = all.filter((p) => p.task),
+        scheduled = all
+          .filter((p) => p.time && !p.day)
+          .sort((a, b) => a.time.localeCompare(b.time)),
+        due = scheduled.filter(pending),
+        visits = scheduled.filter((p) => p.result === "Attended").length;
+      const groups = frontDesk?deskGroups():pilot ? pilotGroups() : agency()
+        ? [["Agency"]]
+        : [
+            ["Today", "Inbox", "Calendar", "Customers", ...workPages],
+            ...(owner()
+              ? [
+                  [
+                    "Scheduling",
+                    "Locations",
+                    "Performance",
+                    "Campaigns",
+                    "Media library",
+                    "Quality",
+                  ],
+                  [
+                    "Team",
+                    "AI agents",
+                    "Phone numbers",
+                    "Knowledge",
+                    "Integrations",
+                    "Health",
+                    "Billing",
+                    "Settings",
+                  ],
+                ]
+              : []),
+          ];
+      const tabs = groups.flat();
+      $("nav").innerHTML = groups
+        .map(
+          (g) =>
+            '<div class="navGroup">' +
+            g
+              .map((t) =>
+                button(
+                  t === "Inbox" ? t + " (" + tasks.length + ")" : t,
+                  "go('" + t + "')",
+                  page === t ? "active" : "",
+                ),
+              )
+              .join("") +
+            "</div>",
+        )
+        .join("");
+      $("nav").querySelector(".active")?.setAttribute("aria-current", "page");
+      drawDock(groups, tasks.length);
+      $("title").textContent = page;
+      document.title = page + " · suvaragrow";
+      $("notice").textContent = msg;
+      const open = (p) => "go('Inbox'," + all.indexOf(p) + ")";
+      const task = (p) =>
+        item(
+          "<b>" +
+            p.name +
+            "</b> · " +
+            p.lang +
+            "<br><small>" +
+            p.task +
+            " · " +
+            memberNames[p.assignee] +
+            "</small>",
+          button(p.claim ? "Resume" : "Review", open(p), "link"),
+        );
+      const appointment = (p) =>
+        !all.includes(p)
+          ? item(
+              p.time +
+                " · Reserved<br><small>" +
+                enc(bookingText(p.booking)) +
+                "</small>",
+              owner()
+                ? button(
+                    "Manage at source",
+                    "manageSource(" +
+                      business().locations.findIndex((l) =>
+                        l.record.people.includes(p),
+                      ) +
+                      "," +
+                      business()
+                        .locations.find((l) => l.record.people.includes(p))
+                        .record.people.indexOf(p) +
+                      ")",
+                  )
+                : tag("Other location"),
+            )
+          : item(
+              "<time>" +
+                p.time +
+                "</time>　" +
+                p.name +
+                "<br><small>" +
+                p.source +
+                " · " +
+                enc(bookingText(p.booking)) +
+                "</small>",
+              button(
+                p.result || (pending(p) ? "Check register" : "Manage"),
+                open(p),
+                pending(p) ? "primary" : "",
+              ),
+            );
+      const stats =
+        '<div class="stats">' +
+        card("Needs attention", tasks.length) +
+        card("Appointments", scheduled.length) +
+        card("Register checks", due.length) +
+        card("Verified visits", visits) +
+        "</div>";
+      const status = effectiveStatus();
+      let html = "";
+      if (page === "Today")
+        html =
+          (!owner()
+            ? "<p>Staff preview · " +
+              memberNames[staffIndex()] +
+              " · " +
+              (active(clinic().team[staffIndex()])
+                ? "On shift"
+                : "Off shift · read only") +
+              "</p>"
+            : "") +
+          status +
+          (owner() ? alerts() : "") +
+          stats +
+          '<div class="grid">' +
+          wrap(
+            "Needs attention",
+            tasks.map(task).join("") || "All caught up.",
+          ) +
+          wrap("Today’s appointments", scheduled.map(appointment).join("")) +
+          "</div>";
+      if (page === "Today" && business().type === "Retail") {
+        html =
+          status +
+          (owner() ? alerts() : "") +
+          summary([branch()]) +
+          two(
+            wrap(
+              "Open enquiries",
+              tasks.map(task).join("") || "All caught up.",
+            ),
+            wrap(
+              "Orders",
+              all
+                .filter((p) => p.sale)
+                .map((p) =>
+                  item(
+                    p.name + " · " + money(p.sale),
+                    button("Details", open(p)),
+                  ),
+                )
+                .join("") || "No orders yet.",
+            ),
+          );
+      }
+      if (page === "Calendar")
+        html =
+          calendarView(
+            siteDay(calendarDay)
+              .map((x) => x.p)
+              .sort((a, b) => a.time.localeCompare(b.time)),
+            frontDesk ? p=>all.includes(p)?calendarEntry(p,all.indexOf(p)):appointment(p) : appointment,
+          ) + calendarIntake();
+      if(frontDesk && all.length && ["Inbox","Customers"].includes(page))html=page==="Inbox"?directoryView(true):'<div id="customerCanvas">'+directoryView(false)+'</div>';
+      if (!frontDesk && page === "Inbox" && all.length) {
+        const p = all[current];
+        const list = [...tasks, ...all.filter((q) => !q.task)]
+          .map(
+            (q) =>
+              '<div data-person="' +
+              all.indexOf(q) +
+              '" class="' +
+              (p === q ? "selected" : "") +
+              '">' +
+              item(
+                "<b>" +
+                  contactName(q) +
+                  "</b><br><small>" +
+                  q.source +
+                  " · " +
+                  (q.task || taskState(q)) +
+                  "</small>",
+                button("Open", open(q), "link"),
+              ) +
+              "</div>",
+          )
+          .join("");
+        let actions = "";
+        if (!owner() && !active(clinic().team[staffIndex()]))
+          actions = "Off shift · read only";
+        else if (p.task && p.claim && !owner() && p.assignee !== staffIndex())
+          actions =
+            "This conversation is being handled by " +
+            memberNames[p.assignee] +
+            ".";
+        else if (p.task && !can("reply"))
+          actions = "Takeover requires reply permission and an active shift.";
+        else if (p.task && !p.claim)
+          actions = button("Take over", "claim()", "primary");
+        else if (p.sale)
+          actions = can("register") ? saleForm(p) : "Sale recorded";
+        else if (p.closed) actions = "";
+        else if ((pending(p) || p.result) && !can("register"))
+          actions = "Only staff with register access can verify attendance.";
+        else if (pending(p))
+          actions =
+            button("Mark attended", "mark('Attended')", "primary") +
+            " " +
+            button("No-show", "mark('No-show')");
+        else if (p.result) actions = button("Correct register", "mark('')");
+        else {
+          actions = pilot?"":can("book")
+            ? scheduleEditor(p)
+            : "Booking access required.";
+          if (p.time && can("book"))
+            actions += " " + button("Cancel appointment", "cancelVisit()");
+        }
+        if (
+          p.task &&
+          p.claim &&
+          can("register") &&
+          (owner() || p.assignee === staffIndex())
+        )
+          actions = (frontDesk?"":saleForm(p)) + actions;
+        if(frontDesk&&liveHold(current))actions=holdNotice(current);
+        const thread = readable(p)?conversation(p):"<p>Conversation private · active assignment required.</p>";
+        const mine = owner() || p.assignee === staffIndex();
+        const reply =
+          mine &&
+          p.claim &&
+          p.task &&
+          data.chat && p.chat && !p.dnc &&
+          can("reply") &&
+          !clinic().incidents[1].error &&
+          config().live.routes[1].enabled
+            ? '<form onsubmit="reply(event)"><label>Staff WhatsApp reply<input required maxlength="180" id="replyText" type="text" placeholder="Offer another time"></label><button type="button" onclick="suggestReply()">Suggest reply</button><button>Simulate reply</button></form>'
+            : "";
+        html =
+          '<div class="grid">' +
+          '<article id="queue" tabindex="-1"><h2>All enquiries</h2>' +
+          queueControls() +
+          list +
+          "</article>" +
+          '<article id="detail" tabindex="-1">' +
+          button("← Enquiries", "returnToQueue()", "back link") +
+          (originPage === "Calendar" || originPage === "Today"
+            ? button(
+                "Back to " + originPage,
+                "go('" + originPage + "')",
+                "link",
+              )
+            : "") +
+          '<div class="row"><h2>' +
+          p.name +
+          "</h2>" +
+          tag(taskState(p), !!p.task) +
+          "</div><small>" +
+          p.source +
+          " · " +
+          p.lang +
+          " · English transcript</small>" +
+          (p.task ? '<p class="bubble">' + p.task + "</p>" : "") +
+          button("Customer profile", "pickPerson(" + current + ")", "link") + contactControl(current) +
+          assignment(p) +
+          thread +
+          reply +
+          (mine && p.task && p.claim && !reply && !p.dnc
+            ? "<p>WhatsApp unavailable. Handle in person or through an authorized staff channel.</p>"
+            : "") +
+          '<section class="actions">' +
+          actions +
+          (!p.sale && !(frontDesk&&liveHold(current)) && can("reply") && (mine || !p.claim)
+            ? taskActions(p)
+            : "") +
+          "</section></article><article class=relSide>" + (readable(p)?context360(p,current):"Restricted customer context") + "</article></div>";
+      }
+      if (!all.length && ["Customers", "Quality"].includes(page))
+        html = "<p>No conversations yet.</p>";
+      else if (!(frontDesk&&["Customers","Campaigns"].includes(page)) && extraPages.includes(page) && (owner() || page === "Customers"))
+        html = extraView();
+      if (page === "Performance") {
+        const rows = ["Meta Ads", "Website", "WhatsApp", "Phone"]
+          .map((s) => {
+            const group = all.filter((p) => p.source === s),
+              n = group.filter((p) => p.result === "Attended").length;
+            return (
+              item(s, n + " verified / " + group.length + " enquiries") +
+              '<progress aria-label="' +
+              s +
+              ' verified visits" value="' +
+              n +
+              '" max="' +
+              Math.max(1, group.length) +
+              '"></progress>'
+            );
+          })
+          .join("");
+        html =
+          stats +
+          '<div class="grid">' +
+          wrap("Visits by original source", rows) +
+          wrap(
+            "Today so far",
+            "<p>" +
+              all.length +
+              " enquiries · " +
+              scheduled.filter((p) => p.result === "No-show").length +
+              " no-show(s) · " +
+              due.length +
+              " awaiting verification</p><p>Estimated visit contribution at ₹1,500 per verified visit</p><h1>₹" +
+              (visits * 1500).toLocaleString("en-IN") +
+              "</h1><small>Before acquisition and service costs. Today’s appointments are still in progress.</small>",
+          ) +
+          "</div>";
+      }
+      if (page === "Settings") {
+        const field = (k, label) =>
+          '<label><input type="checkbox" name="' +
+          k +
+          '" ' +
+          (data[k] ? "checked" : "") +
+          "> " +
+          label +
+          "</label>";
+        html =
+          '<form onsubmit="settings(event)"><div class="grid">' +
+          wrap(
+            "AI assistant",
+            field("voice", "Answer incoming calls") +
+              field("chat", "Reply on WhatsApp") +
+              field("callback", "Allow explicitly requested callbacks") +
+              field("reminders", "Send permitted reminders") +
+              '<label>Default language <select name="lang">' +
+              ["Bengali", "Hindi", "English"]
+                .map(
+                  (l) =>
+                    "<option " +
+                    (l === data.lang ? "selected" : "") +
+                    ">" +
+                    l +
+                    "</option>",
+                )
+                .join("") +
+              "</select></label><small>Paused channels route to the team. Staff can still respond manually.</small>",
+          ) +
+          wrap(
+            "Business operations",
+            '<label>Opens <input required type="time" name="open" value="' +
+              data.open +
+              '"></label><label>Closes <input required type="time" name="close" value="' +
+              data.close +
+              '"></label><label>Monthly voice budget (₹)<input name="cap" type="number" required min="0" value="' +
+              data.cap +
+              '"></label><small>Hours filter new slots. Existing appointments stay on the calendar. A zero budget pauses AI calls. Voice usage is simulated.</small>',
+          ) +
+          '</div><button class="primary">Save settings</button></form>';
+      }
+      if (page === "Performance" && business().type === "Retail")
+        html =
+          summary([branch()]) +
+          wrap(
+            "Order value by source",
+            ["Meta Ads", "Website", "Phone", "WhatsApp"]
+              .map((src) =>
+                item(
+                  src,
+                  money(
+                    all
+                      .filter((p) => p.source === src)
+                      .reduce((n, p) => n + (p.sale || 0), 0),
+                  ),
+                ),
+              )
+              .join(""),
+          );
+      if (owner() && page === "Scheduling") html = schedulingView();
+      if (page === "Agency") html = agencyView();
+      if (owner() && page === "Locations") html = locationsView();
+      if (page === "Today") {
+        const pendingChanges = business().locations.filter(
+          (l) => l.request || l.proposal,
+        ).length;
+        if (owner() && pendingChanges)
+          html =
+            '<section class="warnings">' +
+            button(
+              pendingChanges + " agency requests · Review locations",
+              "go('Locations')",
+              "link",
+            ) +
+            "</section>" +
+            html;
+        html += activeRoutes();
+      }
+      if (
+        ["Performance", "Today"].includes(page) &&
+        business().type !== "Retail"
+      )
+        html +=
+          "<section>" +
+          wrap(
+            "Orders",
+            item("Sales recorded", totals([branch()]).orders) +
+              item("Order value", money(totals([branch()]).sales)),
+          ) +
+          "</section>";
+      if (
+        !all.length && ["Today", "Customers", "Inbox"].includes(page)
+      )
+        html += can("reply") ? leadForm() : "<p>No enquiries yet.</p>";
+
+      if (page === "Performance")
+        html +=
+          "<section>" +
+          linkPage("View campaign spend", "Campaigns") +
+          linkPage("AI usage and billing", "Billing") +
+          "</section>";
+      if (owner() && page==="Media library") html=libraryView();
+      if (owner() && page==="Settings") html=brandSettings ? kitView() : button("Brand kit","openBrand()","link")+html;
+      if (owner() && page==="Phone numbers") html=numbersView();
+      if (owner() && setupPages.includes(page)) html = setupView();
+      if (page === "Add")
+        html = button("← Cancel", "cancelAdd()", "link") + leadForm();
+      if (!frontDesk&&!pilot&&owner()&&page==="Performance") html+=marketingSummary()+insights();
+      if (workPages.includes(page)) html = workView(workPages.indexOf(page));
+      if (page==="Today" && all.length) {
+        const tasksDue=workRows(0).filter(x=>bucket(x.r)<2);
+        html='<div class="relToday"><strong>'+tasksDue.length+' follow-ups today · '+tasksDue.filter(x=>bucket(x.r)===0).length+' overdue</strong>'+button("View follow-ups","openWork(0)","link")+'</div>'+html;
+      }
+      const directory = page==="Customers" && $("findCustomer");
+      const filter = directory?.value;
+      const position = directory ? directory.closest("article").scrollTop : 0;
+      if(pilot)html=pilotView(html);
+      if(frontDesk)html=growthView(frontView(html));
+      $("view").innerHTML = html;
+      enrollmentHint();
+      decorateView();
+      deskView();
+      compactSections();
+      prepareCanvas();
+      showMedia();
+      if(pilot)pilotChrome();
+      if(frontDesk)frontChrome();
+      if(directory && $("findCustomer")){
+        $("findCustomer").value=filter;
+        findCustomer(filter);
+        $("findCustomer").closest("article").scrollTop=position;
+      }
+      if ($("slots")) refreshSlots();
+      if (page === "Today") {
+        const strip = document.querySelector(".statusStrip");
+        if (strip) $("view").append(strip);
+      }
+      if (page === "Inbox" && all.length) {
+        filterQueue();
+        $("view").classList.toggle("reading", !frontDesk && showingDetail);
+      }
+      if (setupPages.includes(page)) updateConsent();
+      document
+        .querySelectorAll("[data-person] button")
+        .forEach((b) =>
+          b.setAttribute(
+            "aria-label",
+            "Open " + people()[b.closest("[data-person]").dataset.person].name,
+          ),
+        );
+
+      if(frontDesk&&page==="Inbox"&&showingDetail){
+        showingDetail=false;openDirectory(current);
+        if(msg&&document.querySelector(".directoryFeedback"))document.querySelector(".directoryFeedback").textContent=msg;
+        return;
+      }
+      if (msg && page === "Inbox" && showingDetail) {
+        const feedback = document.createElement("p");
+        feedback.className = "feedback";
+        feedback.textContent = msg;
+        $("detail").prepend(feedback);
+      }
+      if (msg && page === "Inbox" && showingDetail) {
+        $("detail").focus();
+        $("detail").scrollIntoView({ block: "start" });
+      } else if (msg) $("notice").scrollIntoView({ block: "nearest" });
+    }
+    function claim() {
+      if (!owner()) people()[current].assignee = staffIndex();
+      people()[current].claim = true;
+      save("Automation paused for this conversation.");
+    }
+    function reply(e) {
+      e.preventDefault();
+      const p=people()[current];
+      if (p.dnc||!readable(p)||!p.claim||!p.task||!p.chat||!data.chat||!can("reply")||!$("replyText")?.value.trim())return;
+      if(frontDesk)p.staffReply=true;
+      people()[current].thread.push("Staff · " + $("replyText").value);
+      save("Simulated reply added");
+    }
+    function book() {
+      if ((!document.querySelector(".directoryDrawer[open], .customer360") && !mayLeave())) return;
+      const p = people()[current];
+      const day = $("visitDay").selectedIndex,
+        time = $("slot").value;
+      const chosen = choices()[$("slot").selectedIndex];
+      if (!chosen || JSON.stringify(chosen) !== offered) {
+        refreshSlots();
+        return alert("Availability changed. Review the new offer.");
+      }
+      chosen.description = bookingText(chosen);
+      if(frontDesk&&reserveVisit(chosen,p))return;
+      p.booking = chosen;
+      const previous = p.time ? when(p) : "";
+      p.claim = false;
+      p.day = calendarDay = day;
+      p.time = time;
+      p.task = "";
+      p.thread.push(
+        "Team · " +
+          (previous ? "Moved from " + previous + " to " : "Confirmed ") +
+          when(p) +
+          " · " +
+          bookingText(chosen),
+      );
+      save("Calendar updated");
+    }
+    function cancelVisit() {
+      if (!confirm("Cancel this appointment and stop reminders?")) return;
+      const p = people()[current];
+      if(frontDesk){p.wasCancelled=true;cancelCharge(current);}
+      p.thread.push("Cancelled · " + when(p));
+      delete p.time;
+      p.claim = false;
+      p.task = "Cancelled · check rescheduling preference";
+      p.thread.push("Team · Booking cancelled. Reminders stopped.");
+      save("Returned to the team queue");
+    }
+    function mark(result) {
+      const p = people()[current];
+      p.result = result;
+      p.thread.push("Register · " + when(p) + " · " + (result || "Reopened"));
+      save("Register and performance updated");
+    }
+    function settings(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      if (f.get("open") >= f.get("close")) {
+        $("notice").textContent = "Closing time must be after opening time.";
+        $("notice").scrollIntoView();
+        return;
+      }
+      for (const k of ["voice", "chat", "callback", "reminders"])
+        data[k] = f.has(k);
+      for (const k of ["open", "close", "cap", "lang"]) data[k] = f.get(k);
+      save("Settings saved in this browser.");
+    }
+  </script>
+  <link rel="stylesheet" href="relationships.css" />
+  <link rel="stylesheet" href="compact.css" />
+  <script src="compact.js"></script>
+  <script src="crm.js"></script>
+  <script src="relationships.js"></script>
+  <script src="operations.js"></script>
+  <link rel="stylesheet" href="studio.css" />
+  <script src="studio.js"></script>
+  <script src="agents.js"></script>
+  <script src="setup.js"></script>
+  <script src="creative.js"></script>
+  <script src="creative-tools.js"></script>
+  <script src="platforms.js"></script>
+  <script src="marketing.js"></script>
+  <script src="clinic.js"></script>
+  <script src="mobile.js"></script>
+  <script src="desktop.js"></script>
+  <script src="assets/qrcode.js"></script>
+  <script src="directory.js"></script>
+  <script src="contact-controls.js"></script>
+  <script src="recovery.js"></script>
+  <script src="funnels.js"></script>
+  <script src="intake.js"></script>
+  <script src="growth.js"></script>
+  <script src="frontdesk.js"></script>
+  <script src="pilot.js"></script>
+  <script src="portfolio.js"></script>
+  <script src="scheduling.js"></script>
+  <script>
+    document.querySelector("footer a").href=(pilot||frontDesk)?"?explore":"workspace.html";
+    document.querySelector("footer a").textContent=(pilot||frontDesk)?"Explore future workspace":"Return to growth MVP";
+    render();
+  </script>
+</html>

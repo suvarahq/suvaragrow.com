@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>suvaragrow · Enquiry to revenue</title
+  ><link rel="icon" href="assets/sunrise.svg?v=15cd16a9" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f6fc;
+      color: #20243c;
+      font: 15px/1.5 system-ui;
+    }
+    main {
+      max-width: 1140px;
+      margin: auto;
+      padding: 24px;
+    }
+    header,
+    .row,
+    .tools,
+    #actions,
+    nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      padding-bottom: 20px;
+    }
+    img {
+      width: 194px;
+    }
+    a,
+    summary {
+      color: #4937bc;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      border: 1px solid #d4d8eb;
+      border-radius: 11px;
+      color: inherit;
+      background: white;
+      padding: 10px 13px;
+      max-width: 100%;
+      min-height: 44px;
+    }
+    button {
+      font-weight: 620;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #6958df;
+      background: #f4f1ff;
+    }
+    button.primary,
+    nav button.active {
+      color: white;
+      background: #5040bd;
+      border-color: transparent;
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    label,
+    small,
+    #context {
+      color: #535f7e;
+      font-size: 13px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+    }
+    label input,
+    label select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+      color: #21243a;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 12px;
+    }
+    h1 {
+      font-size: clamp(23px, 3vw, 31px);
+      letter-spacing: -0.04em;
+    }
+    h2 {
+      font-size: 19px;
+      letter-spacing: -0.025em;
+    }
+    nav {
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    nav button {
+      flex: 1;
+      font-size: 14px;
+    }
+    #steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin: 18px 0;
+    }
+    #steps span {
+      font-size: 13px;
+      font-weight: 650;
+      color: #616a85;
+    }
+    #steps span:before {
+      content: "";
+      display: block;
+      height: 5px;
+      background: #dfe2f1;
+      border-radius: 9px;
+      margin-bottom: 6px;
+    }
+    #steps .done:before {
+      background: #00a28c;
+    }
+    #steps .now:before {
+      background: #6550e7;
+      animation: fill 0.35s ease;
+      transform-origin: left;
+    }
+    @keyframes fill {
+      from {
+        transform: scaleX(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+      }
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+    @media (min-width: 781px) {
+      article {
+        display: flex;
+        flex-direction: column;
+      }
+      article #historyList {
+        flex: 1 0 245px;
+        contain: size;
+        max-height: none;
+      }
+    }
+    article,
+    aside,
+    dialog {
+      background: white;
+      border: 1px solid #dfe2f0;
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 6px 24px #28224c05;
+      min-width: 0;
+    }
+    #context {
+      color: #5140c0;
+      font-weight: 700;
+    }
+    article > .row {
+      margin-bottom: 12px;
+    }
+    #historyList:empty {
+      display: none;
+    }
+    #historyList {
+      max-height: 245px;
+      overflow: auto;
+      padding: 0;
+      margin: 0 0 14px;
+      list-style: none;
+    }
+    li,
+    .note,
+    .result,
+    .identity {
+      background: #f3f5fc;
+      padding: 12px 15px;
+      border-radius: 14px;
+      margin: 7px 0;
+      overflow-wrap: anywhere;
+    }
+    li b {
+      display: block;
+      font-size: 13px;
+      color: #5140af;
+    }
+    li.ai {
+      background: #eeeaff;
+      margin-right: 8%;
+    }
+    li.customer {
+      margin-left: 8%;
+      background: #dbf8f0;
+    }
+    li button {
+      font-size: 12px;
+      padding: 4px 10px;
+      min-height: 34px;
+      margin-left: 6px;
+    }
+    .note {
+      background: #edf5ff;
+      color: #1e4578;
+    }
+    .result {
+      background: #dbf8f0;
+      color: #006756;
+      margin: 16px 0;
+    }
+    .result strong {
+      display: block;
+      font-size: 30px;
+    }
+    .identity {
+      background: linear-gradient(115deg, #133fa9, #3373ed);
+      color: white;
+      padding: 18px;
+    }
+    .identity h2 {
+      font-size: 26px;
+      margin: 0;
+    }
+    .identity button {
+      margin-top: 10px;
+      color: #1642a6;
+    }
+    #actions {
+      margin-top: 16px;
+    }
+    .sources button {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 12px;
+      text-align: left;
+      align-items: center;
+    }
+    .sources small {
+      display: block;
+      font-weight: 450;
+    }
+    .badge {
+      background: #eeeaff;
+      border-radius: 12px;
+      color: #5540bd;
+      text-align: center;
+      padding: 9px 0;
+    }
+    .sources button:nth-child(even) .badge {
+      background: #d8f6ee;
+      color: #007264;
+    }
+    .fields,
+    #stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    #stats {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    #stats div {
+      background: #f1eeff;
+      padding: 10px;
+      border-radius: 12px;
+    }
+    #stats b {
+      display: block;
+      color: #4330b5;
+      font-size: 22px;
+    }
+    aside .row,
+    dialog .row {
+      padding: 9px 0;
+      border-bottom: 1px solid #eceef6;
+    }
+    details {
+      margin: 12px 0;
+    }
+    summary {
+      padding: 6px 0;
+    }
+    dialog {
+      position: fixed;
+      inset: 14px 14px 14px auto;
+      width: min(490px, 95vw);
+      height: calc(100dvh - 28px);
+      margin: 0;
+      max-height: none;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #12173966;
+    }
+    dialog header {
+      position: sticky;
+      top: -22px;
+      background: white;
+      padding: 10px 0;
+    }
+    footer {
+      color: #606b85;
+      font-size: 13px;
+      margin: 18px 0;
+    }
+    #audioStatus:empty {
+      display: none;
+    }
+    @media (max-width: 780px) {
+      main {
+        padding: 12px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      article,
+      aside,
+      dialog {
+        padding: 14px;
+      }
+      img {
+        width: 148px;
+      }
+      header {
+        gap: 7px;
+        padding-bottom: 12px;
+      }
+      header a {
+        font-size: 13px;
+      }
+      header select {
+        order: 3;
+        flex: 1;
+      }
+      header button {
+        order: 4;
+      }
+      nav button {
+        padding: 6px;
+        font-size: 13px;
+      }
+      #steps {
+        gap: 4px;
+        margin: 12px 0;
+      }
+      #steps span {
+        font-size: 11px;
+        text-align: center;
+      }
+      #stats div {
+        padding: 7px;
+      }
+      #stats small {
+        font-size: 11px;
+      }
+      .sources button {
+        padding: 10px;
+        gap: 9px;
+      }
+      .fields {
+        grid-template-columns: 1fr;
+      }
+      dialog {
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        border-radius: 0;
+      }
+      dialog header {
+        top: -14px;
+      }
+      #historyList {
+        max-height: 185px;
+      }
+      article > .row {
+        gap: 4px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <img src="assets/suvaragrow.svg?v=aaf2c6b0" alt="suvaragrow" /><select
+        id="business"
+        aria-label="Sample business"
+      >
+        <option>Brightline Services</option>
+        <option>Bloom Salon</option>
+        <option>Kolkata Dental</option></select
+      ><a href="workspace.html">Business workspace ↗</a
+      ><button id="reset">Restart</button>
+    </header>
+    <nav aria-label="Choose demo journey">
+      <button>Convert an enquiry</button><button>Recover a booking</button
+      ><button>Connect a webhook</button>
+    </nav>
+    <div id="steps"></div>
+    <div class="grid">
+      <article>
+        <div class="row">
+          <span id="context"></span
+          ><select id="lang" aria-label="Conversation language">
+            <option>বাংলা</option>
+            <option>हिन्दी</option>
+            <option selected>English</option>
+          </select>
+        </div>
+        <h1 id="titleText" tabindex="-1"></h1>
+        <ol id="historyList"></ol>
+        <div id="caseText" aria-live="polite"></div>
+        <div id="actions"></div>
+        <p id="audioStatus" role="status"></p>
+      </article>
+      <aside id="report">
+        <h2>Enquiry results</h2>
+        <small>One customer · simulated transactions</small>
+        <div id="profile"></div>
+        <div id="stats"></div>
+        <div id="breakdown"></div>
+        <div id="returns" aria-live="polite"></div>
+        <details>
+          <summary>Costs and ROI calculation</summary>
+          <div class="fields" id="costs"></div>
+          <small
+            >ROI = (verified service revenue − costs) ÷ costs. Only a captured
+            payment with a verified visit counts. Costs are editable sample
+            amounts for this enquiry. Voice sessions use two minutes
+            each.</small
+          >
+        </details>
+      </aside>
+    </div>
+    <footer>
+      Interactive demo · Fictional customers and costs. No live webhooks,
+      messages, calls or payments. Switching journeys or businesses resets the
+      example.
+    </footer>
+  </main>
+  <dialog id="drawer" aria-label="Customer 360°">
+    <header>
+      <b>Customer 360°</b><button onclick="el('drawer').close()">Close</button>
+    </header>
+    <div id="details"></div>
+  </dialog>
+  <script>
+    const lines = [
+      [
+        "শনিবার বিকেলে সময় আছে?",
+        "क्या शनिवार शाम को समय मिलेगा?",
+        "Is Saturday evening available?",
+      ],
+      [
+        "আমি আপনার এআই সহকারী। শনিবার সন্ধ্যা ৬টা কি আপনার সুবিধা হবে?",
+        "मैं आपका एआई सहायक हूँ। क्या शनिवार शाम 6 बजे ठीक रहेगा?",
+        "I’m your AI assistant. Would Saturday at 6 pm work?",
+      ],
+      ["এখন ফোন করুন।", "अभी कॉल करें।", "Please call me now."],
+      [
+        "হোয়াটসঅ্যাপে কথা বলতে চাই।",
+        "व्हाट्सऐप पर बात करें।",
+        "Please continue on WhatsApp.",
+      ],
+      [
+        "শনিবার সন্ধ্যা ৬টা ঠিক আছে।",
+        "शनिवार शाम 6 बजे ठीक है।",
+        "Saturday at 6 works for me.",
+      ],
+      [
+        "শনিবার সন্ধ্যা ৬টার বুকিং নিশ্চিত হয়েছে।",
+        "शनिवार शाम 6 बजे की बुकिंग पक्की है।",
+        "Saturday at 6 pm is confirmed.",
+      ],
+    ];
+    const el = (id) => document.getElementById(id),
+      money = (n) =>
+        "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    const companies = [
+      ["AC servicing", "Home inspection"],
+      ["Hair styling", "Facial"],
+      ["Dental consultation", "Cleaning"],
+    ];
+    const sources = {
+      meta: ["Meta Ads", "Facebook · instant form", "M"],
+      web: ["Website", "Business page · enquiry form", "W"],
+      text: ["WhatsApp", "Customer starts a chat", "WA"],
+      inbound: ["Phone", "Inbound voice conversation", "☎"],
+      hook: ["External campaign", "LinkedIn or agency webhook", "↗"],
+    };
+    const options = (id, label, list, index = 0) =>
+      "<label>" +
+      label +
+      '<select id="' +
+      id +
+      '">' +
+      list
+        .map(
+          (v, i) =>
+            "<option " +
+            (i === index ? "selected" : "") +
+            ">" +
+            v +
+            "</option>",
+        )
+        .join("") +
+      "</select></label>";
+    const pick = (id) => el(id).value,
+      trade = () => companies[el("business").selectedIndex];
+    const costs = [
+      "Ad spend",
+      "Platform fees",
+      "Staff time",
+      "Service delivery",
+      "Voice per minute",
+    ];
+    el("costs").innerHTML = costs
+      .map(
+        (v, i) =>
+          "<label>" +
+          v +
+          ' · ₹<input type="number" min="0" max="1000000" value="' +
+          [200, 50, 100, 400, 5][i] +
+          '"></label>',
+      )
+      .join("");
+    el("costs").oninput = report;
+    let s;
+    function reset(mode) {
+      s = {
+        mode,
+        step: "start",
+        stage: 0,
+        source: "",
+        events: [],
+        voice: false,
+        calls: 0,
+        permission: false,
+        review: "",
+        price: 1500,
+        slot: 0,
+        service: 0,
+        site: 0,
+        provider: 0,
+        route: "Appointment",
+        name: "Mira D.",
+      };
+      if (mode === 2) s.step = "hook";
+      if (mode === 1) {
+        s.source = "Website";
+        s.intake = true;
+        s.stage = 3;
+        s.step = "drop";
+        s.booking = trade()[0] + " · Salt Lake · Samira · Sat 6 pm";
+        s.remedy = "pay";
+        log("Website", "Enquiry received. WhatsApp reply permission recorded.");
+        log("AI assistant", 1);
+        log("Customer", 4);
+        log("Razorpay", "Checkout abandoned. The 20-minute hold expired.");
+      }
+      render();
+    }
+    document
+      .querySelectorAll("nav button")
+      .forEach((b, i) => (b.onclick = () => reset(i)));
+    el("reset").onclick = el("business").onchange = () => reset(s.mode);
+    el("lang").onchange = () => {
+      historyView();
+      el("audioStatus").textContent = "";
+    };
+    function log(who, msg) {
+      s.events.push({ who, msg });
+    }
+    const translated = (m) =>
+      typeof m === "number" ? lines[m][el("lang").selectedIndex] : m;
+    function historyHTML() {
+      return s.events
+        .map(
+          ({ who, msg }, i) =>
+            '<li class="' +
+            (who === "Customer"
+              ? "customer"
+              : who.startsWith("AI")
+                ? "ai"
+                : "") +
+            '"><b>' +
+            who +
+            "</b>" +
+            translated(msg) +
+            (typeof msg === "number"
+              ? '<button onclick="playLine(' + i + ')">▶ Listen</button>'
+              : "") +
+            "</li>",
+        )
+        .join("");
+    }
+    function historyView() {
+      const list = el("historyList");
+      list.innerHTML = historyHTML();
+      list.scrollTop = list.scrollHeight;
+    }
+    function playLine(i) {
+      const lang = ["bn", "hi", "en"][el("lang").selectedIndex],
+        synth = window.speechSynthesis;
+      const voice = synth?.getVoices().find((v) => v.lang.startsWith(lang));
+      if (!voice) {
+        el("audioStatus").textContent =
+          "Voice unavailable. Read the transcript above.";
+        return;
+      }
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(translated(s.events[i].msg));
+      u.voice = voice;
+      u.lang = voice.lang;
+      synth.speak(u);
+    }
+    function move(step, stage = s.stage) {
+      s.step = step;
+      s.stage = stage;
+      render();
+      el("titleText").focus({ preventScroll: true });
+      if (el("titleText").getBoundingClientRect().top < 0)
+        el("steps").scrollIntoView();
+    }
+    function add(key, text, fn, primary = false) {
+      const b = document.createElement("button");
+      b.dataset.action = key;
+      b.className = primary ? "primary" : "";
+      b.innerHTML = text;
+      b.onclick = fn;
+      el("actions").append(b);
+    }
+    function say(title, body = "") {
+      el("titleText").textContent = title;
+      el("caseText").innerHTML = body;
+    }
+    function stop() {
+      s.dnc = true;
+      log(
+        "Do not contact",
+        "All locations · queued follow-ups cancelled. No calls or WhatsApp recovery.",
+      );
+      move("stopped");
+    }
+    function decline() {
+      log("Owner", "Recovery declined. No contact made.");
+      move("stopped");
+    }
+    function drop(kind) {
+      s.remedy = kind;
+      s.bookingHeld = false;
+      log(
+        "Drop-off",
+        kind === "pay"
+          ? "Checkout abandoned · hold expired."
+          : "Conversation inactive for one day.",
+      );
+      move("drop");
+    }
+    function offer() {
+      if (s.voice) s.calls++;
+      log("Customer", 0);
+      log(s.voice ? "AI voice" : "AI · WhatsApp", 1);
+      move("offer", 2);
+    }
+    function intake() {
+      s.intake = true;
+      log("Inbox", "Enquiry 024 · identity checked · " + s.route + " funnel.");
+      if (!s.permission && !s.voice) return move("consent", 1);
+      offer();
+    }
+    function choose(key) {
+      if (key === "hook") return reset(2);
+      s.source = sources[key][0];
+      s.voice = key === "inbound";
+      s.permission = !s.voice;
+      log(
+        s.source,
+        s.voice
+          ? "Inbound call · no outbound permission."
+          : "Customer requested a WhatsApp response.",
+      );
+      move("intake", 1);
+    }
+    function record(result) {
+      s.result = result;
+      log("Register", result);
+      move("outcome", 5);
+    }
+    function hold() {
+      s.bookingHeld = true;
+      log("Calendar", s.booking + " · held for 20 minutes.");
+      move("pay", 3);
+    }
+    function booking() {
+      const sites = ["Salt Lake", "New Town"],
+        staff = s.site ? ["Rohan", "Anika"] : ["Samira", "Roy"];
+      const slots = s.conflict
+        ? ["Sat 7 pm", "Sun 10 am"]
+        : ["Sat 6 pm", "Sat 7 pm", "Sun 10 am"];
+      s.price = s.service ? 2000 : 1500;
+      say(
+        "Choose an available time",
+        '<div class="fields">' +
+          options("service", "Service", trade(), s.service) +
+          options("site", "Location", sites, s.site) +
+          options("provider", "Available provider", staff, s.provider) +
+          options("slot", "Start time · IST", slots, s.slot) +
+          '</div><div class="note">' +
+          money(s.price) +
+          " · " +
+          (s.service ? 60 : 30) +
+          " minutes · " +
+          (s.site ? "Room 2" : "Room 1") +
+          " available</div>",
+      );
+      for (const key of ["service", "site", "provider", "slot"])
+        el(key).onchange = () => {
+          s[key] = el(key).selectedIndex;
+          if (key === "site") s.provider = 0;
+          if (key !== "slot") s.slot = 0;
+          render();
+        };
+      add(
+        "book",
+        "Hold slot & open Razorpay",
+        () => {
+          s.booking = [
+            pick("service"),
+            pick("site"),
+            pick("provider"),
+            pick("slot"),
+          ].join(" · ");
+          log(
+            "Customer",
+            s.slot === 0 && !s.conflict ? 4 : "That time works for me.",
+          );
+          hold();
+        },
+        true,
+      );
+      if (!s.conflict)
+        add("conflict", "Simulate slot conflict", () => {
+          s.conflict = true;
+          s.slot = 0;
+          log("Calendar", "Time taken. No payment requested.");
+          move("staff");
+        });
+    }
+    function render() {
+      window.speechSynthesis?.cancel();
+      document.querySelectorAll("nav button").forEach((b, i) => {
+        b.classList.toggle("active", i === s.mode);
+        b.setAttribute("aria-pressed", i === s.mode);
+      });
+      el("steps").innerHTML = [
+        "Source",
+        "Intake",
+        s.voice ? "AI call" : "AI chat",
+        "Booking",
+        "Verify",
+        "ROI",
+      ]
+        .map(
+          (x, i) =>
+            '<span class="' +
+            (i < s.stage ? "done" : i === s.stage ? "now" : "") +
+            '">' +
+            x +
+            "</span>",
+        )
+        .join("");
+      el("context").textContent = s.source
+        ? "024 · " + s.source
+        : "GUIDED DEMO";
+      el("actions").innerHTML = "";
+      el("actions").className = s.step === "start" ? "sources" : "";
+      el("audioStatus").textContent = "";
+      switch (s.step) {
+        case "start":
+          say(
+            "Where did the enquiry start?",
+            "Follow one customer from first contact to verified revenue.",
+          );
+          Object.entries(sources).forEach(([k, [name, desc, icon]]) =>
+            add(
+              k,
+              '<span class="badge">' +
+                icon +
+                "</span><span>" +
+                name +
+                "<small>" +
+                desc +
+                "</small></span>›",
+              () => choose(k),
+            ),
+          );
+          break;
+        case "hook":
+          say(
+            "Connect an external campaign",
+            '<div class="note"><b>Webhook URL · POST</b><p>https://demo.invalid/in/024</p>Preview only · no live requests</div><div class="fields">' +
+              options("campaign", "Campaign", [
+                "LinkedIn · LI-301",
+                "Instagram · IG-202",
+                "Facebook · FB-101",
+              ]) +
+              options("route", "Destination funnel", [
+                "Appointment",
+                "Consultation",
+              ]) +
+              options("delivery", "Sample delivery", [
+                "Valid signature",
+                "Invalid signature",
+                "Duplicate event",
+                "Unknown campaign",
+                "Missing phone",
+              ]) +
+              '</div><details><summary>Field mapping &amp; authentication</summary>event_id → unique delivery<br>campaign_id → campaign<br>full_name → customer<br>mobile → phone<br>message → request<p>Simulated timestamp and signature check. No marketing permission assumed.</p></details><p role="alert" id="error"></p>',
+          );
+          add(
+            "test",
+            "Test delivery",
+            () => {
+              const error = [
+                "",
+                "Signature rejected. Check sender credentials.",
+                "Event already processed. No new lead created.",
+                "Map the campaign ID before retrying.",
+                "Map mobile to a phone number.",
+              ][el("delivery").selectedIndex];
+              if (error) {
+                el("error").textContent = error;
+                return;
+              }
+              s.source = pick("campaign");
+              s.route = pick("route");
+              s.service = s.route === "Consultation" ? 1 : 0;
+              s.name = "Asha S.";
+              log("Webhook", "Signature accepted · unique event · " + s.source);
+              move("intake", 1);
+            },
+            true,
+          );
+          break;
+        case "intake":
+          say(
+            "Review the enquiry",
+            '<div class="note"><b>' +
+              s.name +
+              " · " +
+              s.route +
+              " funnel</b><br>" +
+              trade()[s.service] +
+              " · Saturday evening<br>" +
+              (s.permission
+                ? "WhatsApp reply allowed"
+                : s.voice
+                  ? "Answer inbound call"
+                  : "Staff review · no reply permission") +
+              "</div>",
+          );
+          add(
+            "capture",
+            s.mode === 2
+              ? "Add to team Inbox"
+              : s.voice
+                ? "Answer with AI voice"
+                : "Start AI conversation",
+            intake,
+            true,
+          );
+          break;
+        case "consent":
+          say(
+            "Waiting for customer permission",
+            "No outbound contact. Simulate the customer starting a conversation.",
+          );
+          add(
+            "optin",
+            "Customer requests WhatsApp",
+            () => {
+              s.permission = true;
+              log("Consent", "Customer requested a WhatsApp reply.");
+              offer();
+            },
+            true,
+          );
+          add("stop", "Opt out", stop);
+          break;
+        case "offer":
+          say(
+            s.voice ? "AI voice call" : "AI on WhatsApp",
+            "The customer wants a Saturday evening appointment.",
+          );
+          add(
+            "schedule",
+            "Check availability",
+            () => move("schedule", 3),
+            true,
+          );
+          if (s.voice) {
+            add("switch", "Continue on WhatsApp", () => {
+              s.voice = false;
+              s.permission = true;
+              log("Customer", 3);
+              render();
+            });
+            add("drop", "Call drops", () => {
+              log("Call ended", "No automatic redial.");
+              move("staff");
+            });
+          } else {
+            add("request", "Request a call", () => {
+              log("Customer", 2);
+              move("callback");
+            });
+            add("idle", "Customer stops replying", () => drop("chat"));
+          }
+          add("stop", "Opt out", stop);
+          break;
+        case "callback":
+          say("Customer requested a call");
+          add(
+            "dial",
+            "Connect AI voice",
+            () => {
+              s.voice = true;
+              s.calls++;
+              log("AI voice", 1);
+              move("offer");
+            },
+            true,
+          );
+          add("cancel", "Withdraw request", () => {
+            log("Customer", "Callback cancelled.");
+            move("offer");
+          });
+          break;
+        case "staff":
+          say(
+            "Staff review needed",
+            "Automation paused. Simulate the customer agreeing to continue with reception.",
+          );
+          add(
+            "take",
+            "Take over & check times",
+            () => {
+              log("Reception", "Customer agreed to review available times.");
+              move("schedule", 3);
+            },
+            true,
+          );
+          break;
+        case "schedule":
+          booking();
+          break;
+        case "pay":
+          say(
+            "Razorpay checkout",
+            '<div class="note">' +
+              s.booking +
+              "<br><b>" +
+              money(s.price) +
+              " · full payment · 20-minute hold</b></div>",
+          );
+          add(
+            "pay",
+            "Simulate successful checkout",
+            () => {
+              log(
+                "Checkout",
+                "Return received. Awaiting payment verification.",
+              );
+              move("verify", 4);
+            },
+            true,
+          );
+          add("abandon", "Leave checkout", () => drop("pay"));
+          break;
+        case "verify":
+          say(
+            "Verify payment",
+            "Confirm the payment event, order and amount before booking.",
+          );
+          add(
+            "verify",
+            "Verify Razorpay capture",
+            () => {
+              s.paid = true;
+              s.bookingHeld = false;
+              log(
+                "Razorpay",
+                money(s.price) + " captured · booking confirmed.",
+              );
+              move("booked", 4);
+            },
+            true,
+          );
+          add("fail", "Simulate failed payment", () => {
+            log("Razorpay", "Payment failed. No booking confirmed.");
+            move("pay", 3);
+          });
+          break;
+        case "drop":
+          say(
+            "Recover this " +
+              (s.remedy === "pay" ? "booking" : "conversation") +
+              "?",
+            '<div class="note">Business rule · one attempt after 24 hours, during working hours. Owner approval required.</div><p>Reply permission alone does not cover recovery. Simulate a recorded customer preference.</p>' +
+              options("grant", "Customer permission", [
+                "No follow-up consent",
+                "WhatsApp reminder",
+                "Requested voice callback",
+              ]),
+          );
+          if (!s.attempted)
+            add(
+              "check",
+              "Check eligibility",
+              () => {
+                if (!el("grant").selectedIndex) {
+                  log("Policy", "No recovery permission. Outreach blocked.");
+                  move("stopped");
+                  return;
+                }
+                s.voice = el("grant").selectedIndex === 2;
+                log("Consent", pick("grant") + " · recorded for this enquiry.");
+                move("approval");
+              },
+              true,
+            );
+          else
+            el("caseText").innerHTML =
+              "<p>Attempt limit reached. No additional outreach.</p>";
+          add("stop", "Opt out across locations", stop);
+          break;
+        case "approval":
+          say(
+            "Approve one " + (s.voice ? "AI call" : "WhatsApp reminder") + "?",
+            '<div class="note">Tomorrow, 10 am IST · “Would you like help choosing a time for ' +
+              trade()[s.service] +
+              "?”</div>",
+          );
+          add(
+            "approve",
+            "Approve & simulate delivery",
+            () => {
+              s.attempted = true;
+              if (s.voice) s.calls++;
+              log(
+                "Owner",
+                "Approved once · consent and contact limits checked again at dispatch.",
+              );
+              log(
+                s.voice ? "AI voice" : "AI · WhatsApp",
+                "Would you like help choosing a time?",
+              );
+              move("replied");
+            },
+            true,
+          );
+          add("decline", "Decline", decline);
+          add("stop", "Customer opts out", stop);
+          break;
+        case "replied":
+          say("Waiting for a response");
+          add(
+            "resume",
+            "Customer replies yes",
+            () => {
+              log("Customer", "Yes, please check availability again.");
+              s.booking = "";
+              move("schedule", 3);
+            },
+            true,
+          );
+          add("silent", "No response", () => {
+            log("Policy", "Attempt limit reached.");
+            move("stopped");
+          });
+          break;
+        case "stopped":
+          say(
+            "Outreach stopped",
+            "No booking or revenue credited. The enquiry remains in the team Inbox.",
+          );
+          add("restart", "Restart journey", () => reset(s.mode), true);
+          break;
+        case "booked":
+          say(
+            "Confirm the business outcome",
+            '<div class="note">' +
+              s.booking +
+              "<br>Paid · attendance pending</div>",
+          );
+          add("attended", "Mark attended", () => record("Attended"), true);
+          add("missed", "Mark no-show", () => record("No-show"));
+          if (!s.reminded)
+            add("remind", "Customer requests reminder", () => {
+              s.reminded = true;
+              log("WhatsApp", "Customer requested a reminder · " + s.booking);
+              render();
+            });
+          break;
+        case "outcome":
+          say(
+            s.result === "Attended" ? "Service verified" : "No-show recorded",
+            s.result === "Attended"
+              ? "Payment and attendance match. Revenue credited to " +
+                  s.source +
+                  "."
+              : "Payment recorded separately. No service revenue credited.",
+          );
+          add(
+            "report",
+            "View ROI report",
+            () => el("report").scrollIntoView({ block: "start" }),
+            true,
+          );
+          if (!s.review)
+            add("follow", "Plan staff review", () => {
+              s.review = "due";
+              log(
+                "Staff review",
+                s.result === "Attended"
+                  ? "Review service feedback internally."
+                  : "Check rescheduling preference. No automatic call.",
+              );
+              render();
+            });
+          if (s.review === "due")
+            add("finishReview", "Complete review", () => {
+              s.review = "done";
+              log("Team", "Review completed.");
+              render();
+            });
+          add("undo", "Undo register entry", () => {
+            s.result = "";
+            s.review = "";
+            log(
+              "Register",
+              "Entry reversed. Review and revenue credit cleared.",
+            );
+            move("booked", 4);
+          });
+          break;
+      }
+      report();
+      if (s.intake) add("profile", "Customer 360°", profile);
+      historyView();
+    }
+    function profile() {
+      el("details").innerHTML =
+        '<div class="identity"><h2>' +
+        s.name +
+        "</h2>" +
+        s.source +
+        " · " +
+        s.route +
+        " funnel</div><h2>Overview</h2>" +
+        facts() +
+        "<p>" +
+        (s.dnc
+          ? "Do not contact · all locations"
+          : s.attempted
+            ? "Recovery attempt used"
+            : s.permission
+              ? "WhatsApp reply permitted"
+              : "No standing WhatsApp permission") +
+        '</p><h2>Conversation & activity</h2><ol style="padding:0;list-style:none">' +
+        historyHTML() +
+        "</ol>";
+      el("drawer").showModal();
+    }
+    const row = (a, b) =>
+      '<div class="row"><span>' + a + "</span><b>" + b + "</b></div>";
+    function facts() {
+      return (
+        row(
+          "Booking",
+          s.paid ? "Confirmed" : s.bookingHeld ? "On hold" : "Unconfirmed",
+        ) +
+        (s.booking ? "<small>" + s.booking + "</small>" : "") +
+        row("Payment captured", money(s.paid ? s.price : 0)) +
+        row("Register", s.result || "Pending")
+      );
+    }
+    function report() {
+      const verified = s.paid && s.result === "Attended",
+        gross = verified ? s.price : 0;
+      const [ads, fee, staff, delivery, rate] = [
+        ...el("costs").querySelectorAll("input"),
+      ].map((i) => Math.max(0, Math.min(1000000, i.valueAsNumber || 0)));
+      const cost = s.intake
+        ? ads + fee + staff + (verified ? delivery : 0) + s.calls * 2 * rate
+        : 0;
+      el("profile").innerHTML = s.intake
+        ? '<div class="identity"><h2>' +
+          s.name +
+          "</h2>" +
+          s.source +
+          " · " +
+          s.route +
+          '<br><button onclick="profile()">View Customer 360°</button></div>'
+        : "<p>Follow the sample enquiry to see its booking, payment and return.</p>";
+      el("stats").innerHTML = ["Enquiries", "Booked", "Attended"]
+        .map(
+          (x, i) =>
+            "<div><small>" +
+            x +
+            "</small><b>" +
+            [+!!s.intake, +!!s.paid, +!!verified][i] +
+            "</b></div>",
+        )
+        .join("");
+      el("breakdown").innerHTML =
+        (s.intake ? facts() : "") +
+        (s.attempted
+          ? row("Recovery", s.paid ? "Rebooked" : "Attempt used")
+          : "") +
+        row("Verified revenue", money(gross)) +
+        row("Total costs", money(cost));
+      el("returns").innerHTML =
+        '<div class="result">ROI · sample costs<strong>' +
+        (cost && (s.result || s.step === "stopped")
+          ? (((gross - cost) * 100) / cost).toFixed(1) + "%"
+          : "—") +
+        "</strong>" +
+        (s.result || s.step === "stopped"
+          ? money(gross - cost) +
+            " net return" +
+            (!cost ? " · ROI undefined with zero costs" : "")
+          : "Awaiting outcome") +
+        "</div>";
+    }
+    reset(0);
+  </script>
+</html>

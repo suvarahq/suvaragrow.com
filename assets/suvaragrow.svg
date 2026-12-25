@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="50" viewBox="0 0 276 50" role="img" aria-label="suvaragrow">
+  <g transform="translate(-8 1.5) scale(.36)">
+        <g stroke="#F5AE25" stroke-width="6" stroke-linecap="round"><path d="M90 8 V21 M52 20 L61 32 M128 20 L119 32 M27 49 L42 55 M153 49 L138 55"/></g>
+        <path d="M39 117 A54 54 0 1 1 144 93.6 L105 117 L72 99 Z" fill="#F5AE25"/>
+        <path d="M63 69 Q90 97 117 69" fill="none" stroke="#07504D" stroke-width="5.8" stroke-linecap="round"/>
+    <path d="M30 122 L72 99 L105 117 L175 75 M151 69 L175 75 L169 99" fill="none" stroke="#214FC6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="62" y="35" font-family="Arial, sans-serif" font-size="40" font-weight="700" letter-spacing="-1.8" fill="#073f3c">suvara<tspan dx="1.5" fill="#214fc6">grow</tspan></text>
+</svg>

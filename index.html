@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>suvaragrow · Turn enquiries into bookings</title>
+    <meta
+      name="description"
+      content="Explore AI phone and WhatsApp conversations, scheduling, payment and follow-ups for appointment-based businesses. Try the interactive suvaragrow demo."
+    />
+    <link rel="icon" href="assets/sunrise.svg" />
+    <link rel="stylesheet" href="landing.css" />
+    <script defer src="assets/landing/captions.js"></script>
+    <script defer src="landing.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <nav class="wrap" aria-label="Main">
+        <a href="#top"><img src="assets/suvaragrow.svg" alt="suvaragrow" /></a>
+        <div id="links">
+          <a href="#product">How it works</a><a href="#videos">Demos</a
+          ><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+        </div>
+        <a class="primary" href="#contact">Book a demo</a
+        ><button
+          id="menu"
+          aria-expanded="false"
+          aria-controls="links"
+          aria-label="Menu"
+        >
+          ☰
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div>
+          <div class="tag"><span>✦</span> AI for service businesses</div>
+          <h1>Turn enquiries<br />into <em>bookings.</em></h1>
+          <p>
+            Answer calls and WhatsApp messages, schedule visits and collect
+            payments. See which ads bring paying customers through your door.
+          </p>
+          <div class="actions">
+            <a class="primary" href="demo.html"
+              >Try interactive demo <span>↗</span></a
+            ><button id="watch"><span>▶</span> Watch 90s video</button>
+          </div>
+          <small>No sign-up needed · Explore with sample data</small>
+        </div>
+        <div class="visual" aria-label="Sample booking journey">
+          <div class="art">
+            <div class="dots"></div>
+            <svg class="spark" viewBox="0 0 60 60" aria-hidden="true">
+              <path
+                d="M27 2Q28 27 52 28Q28 29 27 54Q26 29 2 28Q26 27 27 2"
+                fill="#ffbb33"
+              />
+              <path
+                d="M50 0Q51 10 60 11Q51 12 50 22Q49 12 40 11Q49 10 50 0"
+                fill="#6444d1"
+              />
+            </svg>
+            <div class="dash">
+              <div class="flex">
+                <b>Booking overview</b><small>Sample week</small>
+              </div>
+              <div class="metrics">
+                <div>Enquiries<b>32</b></div>
+                <div>Booked<b>24</b></div>
+                <div>Attended<b>20</b></div>
+              </div>
+              <div class="flex">
+                <div>
+                  <small>Net collections</small><strong>₹30,000</strong>
+                </div>
+                <b class="up">↗ 25% vs last week</b>
+              </div>
+              <svg
+                preserveAspectRatio="none"
+                viewBox="0 0 390 108"
+                width="100%"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="wash" x2="0" y2="1">
+                    <stop stop-color="#7052e0" stop-opacity=".3" />
+                    <stop offset="1" stop-color="#7052e0" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M0 24H390M0 59H390M0 94H390"
+                  stroke="#eae8f4"
+                  stroke-dasharray="5 5"
+                />
+                <path
+                  d="M3 88 C40 88 44 51 76 62 S119 89 157 53 S202 19 232 40 S276 66 309 34 S352 30 382 9V108H3Z"
+                  fill="url(#wash)"
+                />
+                <path
+                  d="M3 88 C40 88 44 51 76 62 S119 89 157 53 S202 19 232 40 S276 66 309 34 S352 30 382 9"
+                  fill="none"
+                  stroke="#6543cc"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="382"
+                  cy="9"
+                  r="7"
+                  fill="#6543cc"
+                  stroke="#fff"
+                  stroke-width="3"
+                />
+              </svg>
+            </div>
+            <div class="bubble">
+              <i>✓</i>
+              <div>
+                <b>Booking confirmed</b
+                ><small>Saturday · 6 pm · ₹1,500 paid</small>
+              </div>
+            </div>
+            <div class="chat">
+              <div class="flex">
+                <i
+                  ><svg
+                    width="65%"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="2"
+                  >
+                    <path d="M4 17a10 10 0 1 1 4 4l-6 1Z" />
+                    <path
+                      d="M7 8q1 7 9 9"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    /></svg></i
+                ><b>WhatsApp</b><small>Mira D.</small>
+              </div>
+              <div>Any slots tomorrow evening?</div>
+              <div>✦ &nbsp;Yes, does 6 pm work for you?</div>
+            </div>
+            <svg
+              class="arrow"
+              viewBox="0 0 120 90"
+              fill="none"
+              stroke="#6543cc"
+              stroke-width="4"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 8Q31 65 101 46M79 34l26 11-19 23" />
+            </svg>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="product">
+        <div class="wrap">
+          <div class="eyebrow">How it works</div>
+          <h2>From the first hello to a paid visit.</h2>
+          <div class="steps">
+            <article>
+              <i>01</i>
+              <h3>Capture the enquiry</h3>
+              Bring leads from ads, forms and webhooks into one inbox. An AI
+              receptionist answers by phone or WhatsApp.
+            </article>
+            <article>
+              <i>02</i>
+              <h3>Find a time that fits</h3>
+              Check staff, rooms and locations together. Hold the slot while
+              your customer pays a deposit through Razorpay.
+            </article>
+            <article>
+              <i>03</i>
+              <h3>Recover a missed booking</h3>
+              See who dropped off. Approve a call or WhatsApp reminder when the
+              customer has given consent.
+            </article>
+            <article>
+              <i>04</i>
+              <h3>Track what paid off</h3>
+              Match payments to attended visits. Compare collections and costs
+              by source to estimate your return on ad spend.
+            </article>
+          </div>
+          <a href="workspace.html">Explore the business workspace ↗</a>
+        </div>
+      </section>
+      <section class="wrap block" id="videos">
+        <div class="eyebrow">Video demos</div>
+        <h2>See suvaragrow in action.</h2>
+        <div class="gallery">
+          <video
+            controls
+            playsinline
+            preload="none"
+            poster="assets/landing/suvaragrow-flagship.jpg"
+            aria-label="Enquiry to revenue"
+            src="videos/suvaragrow-flagship.mp4"
+          >
+            <track kind="captions" srclang="en" label="English" />
+          </video>
+          <div id="playlist" aria-label="Choose a video"></div>
+        </div>
+        <p class="fine">
+          These examples use fictional customers, simulated payments and sample
+          costs.
+        </p>
+      </section>
+      <section class="wrap split" id="pricing">
+        <div class="price">
+          <div class="eyebrow">Pilot pricing</div>
+          <h2>Get a quote for your business.</h2>
+          <p>
+            Tell us how many locations you run and how many calls and messages
+            you receive. We’ll walk through setup, monthly fees and usage costs
+            separately.
+          </p>
+          <a class="primary" href="#contact">Request a quote →</a>
+        </div>
+        <div id="faq">
+          <h2>Common questions</h2>
+          <details>
+            <summary>Can I try it for my industry?</summary>
+            Choose Brightline Services, Bloom Salon or Kolkata Dental in the
+            <a href="demo.html">interactive demo</a>. You can test bookings and
+            payment steps without contacting real customers.
+          </details>
+          <details>
+            <summary>Can I keep my existing ads?</summary>
+            Yes. The demo shows how a form or authenticated webhook can pass
+            enquiries into your booking flow while you manage ads elsewhere.
+          </details>
+          <details>
+            <summary>Can my team take over a conversation?</summary>
+            Staff can review the conversation and booking history, reply
+            directly or add a follow-up in the workspace demo.
+          </details>
+          <details>
+            <summary>What happens if someone opts out?</summary>
+            Do not contact applies across the business’s locations. Follow-ups
+            stay blocked until the customer explicitly opts back in.
+          </details>
+          <details>
+            <summary>Do I need to collect a deposit?</summary>
+            No. Set a deposit for services that need one or confirm a booking
+            without payment.
+          </details>
+        </div>
+      </section>
+      <section class="wrap" id="contact">
+        <div>
+          <h2>Bring your booking flow.</h2>
+          <p>Request a 20-minute walkthrough in your preferred language.</p>
+        </div>
+        <div>
+          <a
+            class="primary"
+            href="mailto:hello@suvaragrow.com?subject=suvaragrow%20demo%20and%20pricing&amp;body=Business%20name%3A%20%0ALocations%3A%20%0APreferred%20language%3A%20%0ABest%20time%20to%20meet%3A%20"
+            >Request demo by email ↗</a
+          ><a href="mailto:hello@suvaragrow.com">hello@suvaragrow.com</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a href="#top"><img src="assets/suvaragrow.svg" alt="suvaragrow" /></a
+      ><a href="demo.html">Interactive demo ↗</a
+      ><a href="workspace.html">Workspace ↗</a>
+    </footer>
+  </body>
+</html>
